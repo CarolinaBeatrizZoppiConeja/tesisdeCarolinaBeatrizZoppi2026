@@ -1,0 +1,10 @@
+ p{
+    color:darkviolet;
+    background-color:rgb(2, 189, 252);
+    font-size: 180px;
+      -webkit-text-stroke: 2px pink; 
+      -webkit-text-stroke-color: 2px pink; 
+    border: 10px,solid violet;
+    text-align: center;
+    margin-top: 10px;
+}

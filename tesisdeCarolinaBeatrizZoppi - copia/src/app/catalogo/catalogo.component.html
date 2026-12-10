@@ -1,0 +1,139 @@
+<app-nav2></app-nav2>
+
+<div class="c">
+  <div>
+    <h1>Lista de productos</h1>
+
+    <div>
+      <h2>Búsquedas</h2>
+
+      <form class="formulario" [formGroup]="formulario">
+        <label for="buscarproducto">Escriba el producto que quiere buscar:</label>
+        <input type="text" id="buscarproducto" formControlName="buscarproducto">
+        <button type="button" (click)="filtrarProducto()">Buscar producto</button>
+
+        -
+
+        <label for="buscarrubro">Escriba el rubro que quiere buscar:</label>
+        <input type="text" id="buscarrubro" formControlName="buscarrubro">
+        <button type="button" (click)="filtrarRubro()">Buscar rubro</button>
+
+        -
+
+        <label for="buscarsupermercado">Escriba el supermercado que quiere buscar:</label>
+        <input type="text" id="buscarsupermercado" formControlName="buscarsupermercado">
+        <button type="button" (click)="filtrarSupermercado()">Buscar supermercado</button>
+
+        -
+
+        <button
+          type="button"
+          (click)="toggleSoloOfertas()"
+          [class.activo]="soloOfertas()"
+        >
+          {{ soloOfertas() ? 'Mostrando solo ofertas' : 'Ver solo ofertas' }}
+        </button>
+
+        -
+
+        <button type="button" (click)="limpiarFiltros()">Limpiar filtros</button>
+      </form>
+
+      <div>
+        <h2>Resultados de la búsqueda</h2>
+
+        <div>
+          <button
+            type="button"
+            (click)="cambiarOrden('precio')"
+            [class.activo]="orden() === 'precio'"
+          >
+            Ordenar por precio
+          </button>
+
+          -
+
+          <button
+            type="button"
+            (click)="cambiarOrden('producto')"
+            [class.activo]="orden() === 'producto'"
+          >
+            Ordenar por producto
+          </button>
+
+          -
+
+          <button
+            type="button"
+            (click)="cambiarOrden('rubro')"
+            [class.activo]="orden() === 'rubro'"
+          >
+            Ordenar por rubro
+          </button>
+
+          -
+
+          <button
+            type="button"
+            (click)="cambiarOrden('supermercado')"
+            [class.activo]="orden() === 'supermercado'"
+          >
+            Ordenar por supermercado
+          </button>
+        </div>
+
+        @if (hayFiltrosActivos()) {
+          <ul>
+            @for (p of productosFiltrados(); track p.id) {
+              <li>
+                <strong>{{ p.nombredelsupermercado }}</strong>
+                - nombre: {{ p.nombredelproducto }}
+                -
+                @if (p.sihaydescuento) {
+                  <span>
+                    antes: <del>${{ p.precio }}</del> |
+                    <strong>OFERTA: ${{ p.preciocondescuento }} ({{ p.porcetajededescuento }}% OFF)</strong>
+                  </span>
+                } @else {
+                  <span>precio: ${{ p.precio }}</span>
+                }
+                - rubro: {{ p.rubro }}
+                - provincia: {{ p.provincia }}
+                - dirección: {{ p.direcciondelsupermercadodondeestaelproducto }}
+                <button type="button" [routerLink]="[p.id]">Ver más</button>
+              </li>
+            } @empty {
+              <li>No se encontraron productos con esos filtros.</li>
+            }
+          </ul>
+        }
+
+        <h2>Catálogo completo</h2>
+
+        <div>
+          <ul>
+            @for (p of productosCatalogo(); track p.id) {
+              <li>
+                <strong>{{ p.nombredelsupermercado }}</strong>
+                - nombre: {{ p.nombredelproducto }}
+                -
+                @if (p.sihaydescuento) {
+                  <span>
+                    antes: <del>${{ p.precio }}</del> |
+                    <strong>OFERTA: ${{ p.preciocondescuento }}</strong>
+                  </span>
+                } @else {
+                  <span>precio: ${{ p.precio }}</span>
+                }
+                - rubro: {{ p.rubro }}
+                <button type="button" [routerLink]="[p.id]">Ver más</button>
+              </li>
+            } @empty {
+              <li>No hay productos cargados todavía.</li>
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

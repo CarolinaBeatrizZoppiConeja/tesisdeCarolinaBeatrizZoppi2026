@@ -1,0 +1,24 @@
+<app-nav2></app-nav2>
+<div>
+@let s=this.supermercado();
+<h1>detalles del supermercado</h1>
+@if (s) {
+<p>id:{{s.id}}</p>
+<p>supermercado:{{s.nombredelsupermercado}}--id supermercado{{s.supermercadoid}}</p>
+<p>sucusal:{{s.sucursalciudad}}-id sucursal en la ciudad{{s.idsucursal}}</p>
+<p>provincia:{{s.provincia}}</p>
+<p>si es mayorista:{{s.siesmayorista}}</p>
+<p>direccion del supermercado donde está el producto:{{s.direcciondelsupermercadodondeestaelproducto}}</p>
+<h3>descripcion</h3>
+<p>{{s.descripcion}}</p>
+}
+<button (click)="modificar()">editar</button>-<button (click)="borrar()">borrar</button>
+@if (sieseditado()) {
+<app-supermercadoformulario [editando]="true" [supermercado]="s"></app-supermercadoformulario>
+}
+</div>
+
+
+
+    
+    

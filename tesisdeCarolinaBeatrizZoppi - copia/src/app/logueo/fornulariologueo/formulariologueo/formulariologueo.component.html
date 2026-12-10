@@ -1,0 +1,71 @@
+
+<form [formGroup]="formulario2" (ngSubmit)="enviarformularioentrar()">
+    <h2>formulario logueo</h2>
+<label for="usuario">usuario:</label>
+<input type="text" id="usuario" formControlName="usuario"><br>
+<label for="contrasenia">contraseña:</label>
+<input type="password" id="contrasenia" formControlName="contrasenia"><br>
+<label for="nombres">nombres:</label>
+<input type="text" id="nombres" formControlName="nombres"><br>
+<label for="apellidos">apellidos:</label>
+<input type="text" id="apellidos" formControlName="apellidos"><br>
+<label for="direccion">dirección:</label>
+<input type="text" id="direccion" formControlName="direccion"><br>
+<label for="ciudad">ciudad:</label>
+<input type="text" id="ciudad" formControlName="ciudad"><br>
+ <label>provincia:</label>
+<select name="provincia" id="provincia" formControlName="provincia">
+        <option value="" placeholder="elija una provincia" color="antiquewhite">elija una provincia</option>
+            <option value="Antartida Argenina">Antartida Argentina</option>
+            <option value="Buenos Aires">Buenos Aires</option>
+            <option value="Catamaca">Catamaca</option>
+            <option value="Chaco">Chaco</option>
+            <option value="Chubut">Chubut</option>
+            <option value="Ciudad Autonoma de Buenos Aires">Ciudad Autonoma de Buenos Aires</option>
+            <option value="Cordoba">Cordoba</option>
+            <option value="Corrientes">Corrientes</option>
+            <option value="Entre Rios">Entre Rios</option>
+            <option value="Formosa">Formosa</option>
+            <option value="islas Georgias del Sur">Islas Georgias del Sur</option>
+            <option value="islas Malvinas">Islas Malvinas</option>
+            <option value="Isla Martin Garcia">Isla Martin Garcia</option>
+            <option value="Islas Sandwich del Sur">Islas Sandwich del Sur</option>
+            <option value="Jujuy">Jujuy</option>
+            <option value="La Pampa">La Pampa</option>
+            <option value="La Rioja">La Rioja</option>
+            <option value="Mendoza">Mendoza</option>
+            <option value="Misiones">Misiones</option>
+            <option value="Neuquen">Neuquen</option>
+            <option value="Rio Negro">Rio Negro</option>
+            <option value="Salta">Salta</option>
+            <option value="San Juan">San Juan</option>
+            <option value="San Luis">San Luis</option>
+            <option value="Santa Cruz">Santa Cruz</option>
+            <option value="Santa Fé">Santa Fé</option>
+            <option value="Santiago del Estero">Santiago del Estero</option>
+            <option value="Tierra del Fuego">Tierra del Fuego</option>
+            <option value="Tucuman">Tucuman</option>
+           </select><br>
+<label for="fechadenacimiento">fecha de nacimiento:</label>
+<input type="date" id="fechadenacimiento" formControlName="fechadenacimiento"><br>
+<label for="DNI">DNI:</label>
+<input type="text" id="DNI" formControlName="DNI"><br>
+<label for="edad">edad:</label>
+<input type="number" id="edad" formControlName="edad"><br>
+<label for="telefonocelular">teléfono celular:</label>
+<input type="text" id="telefonocelular" formControlName="telefonocelular"><br>
+<label for="segundocelularopcional">segundo teléfono celular opcional:</label>
+<input type="text" id="segundocelularopcional" formControlName="segundocelularopcional"><br>
+<label for="correoelectronico">correo electronico:</label>
+<input type="string" id="correoelectronico" formControlName="correoelectronico"><br>
+<label for="segundocorreoelectronicoopcional">segundo correo electronico opcional:</label>
+<input type="text" id="segundocorreoelectronicoopcional" formControlName="segundocorreoelectronicoopcional"><br>
+
+<button type="reset">borrar</button>-<button type="submit">enviar</button>
+</form>
+ 
+    
+   
+    
+   
+    

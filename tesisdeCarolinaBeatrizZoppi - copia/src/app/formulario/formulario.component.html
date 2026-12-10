@@ -1,0 +1,160 @@
+
+<app-nav2></app-nav2>
+<form class="formul" [formGroup]="formulario" (ngSubmit)="enviarformulario()">
+    @if (!editando()) {
+    <h1>Agregar Productos</h1>
+} @else {
+    <h1>Editando Productos</h1>
+}
+   <label for="iddelapropiacadenadesupermercado">id producto de la propia cadena de supermercado:</label>
+    <input type="text" id="iddelapropiacadenadesupermercado" formControlName="iddelapropiacadenadesupermercado">
+    @if (formulario.controls['iddelapropiacadenadesupermercado'].getError('required') && formulario.controls['iddelapropiacadenadesupermercado'].touched){
+    <div class="e">campo requerido</div>}
+    <br>
+    <label for="nombredelproducto">nombre del producto:</label>
+    <input type="text" id="nombredelproducto" formControlName="nombredelproducto">
+     @if (formulario.controls['nombredelproducto'].getError('required') && formulario.controls['nombredelproducto'].touched){
+    <div class="e">campo requerido</div>
+}     <br>
+
+    <label for="precio">precio sin descuento:</label>
+    <input type="number" id="precio" formControlName="precio">
+    @if (formulario.controls['precio'].getError('required')&& formulario.controls['precio'].touched && formulario.controls['precio'].getError('min')){
+    <div class="e">campo requerido y el precio debe ser mayor a 0</div>
+    }<br>
+    <label for="categoria">categoria:</label>
+    <input type="text" id="categoria" formControlName="categoria">
+    @if (formulario.controls['categoria'].getError('required')&& formulario.controls['categoria'].touched){
+    <div class="e">campo requerido</div>
+    }<br>
+    <label for="marca">marca:</label>
+    <input type="text" id="marca" formControlName="marca">
+     @if (formulario.controls['marca'].getError('required')&& formulario.controls['marca'].touched){
+    <div class="e">campo requerido</div>
+    }
+    <br>
+    <label for="rubro">rubro:</label>
+    <input type="text" id="rubro" formControlName="rubro">
+     @if (formulario.controls['rubro'].getError('required')&& formulario.controls['rubro'].touched){
+    <div class="e">campo requerido</div>
+    }
+    <br>
+
+    <label for="unidadesporpack">unidades por pack:</label>
+    <input type="number" id="unidadesporpack" formControlName="unidadesporpack">
+    @if (formulario.controls['unidadesporpack'].getError('required')&& formulario.controls['unidadesporpack'].touched &&formulario.controls['unidadesporpack'].getError('min')){
+    <div class="e">campo requerido</div>
+    }
+    <br>
+    <label for="supermercadoid">id supermercado:</label>
+    <input type="text" id="supermercadoid" formControlName="supermercadoid">
+   @if (formulario.controls['supermercadoid'].getError('required')&& formulario.controls['supermercadoid'].touched){
+    <div class="e">campo requerido</div>
+    }
+    <br><label for="nombredelsupermercado">nombre del supermercado:</label>
+    <input type="text" id="nombredelsupermercado" formControlName="nombredelsupermercado">
+    @if (formulario.controls['nombredelsupermercado'].getError('required')&& formulario.controls['nombredelsupermercado'].touched){
+    <div class="e">campo requerido</div>
+    }
+    <br>
+    <label for="sucursalciudad">sucursal ciudad:</label>
+    <input type="text" id="sucursalciudad" formControlName="sucursalciudad">
+    @if (formulario.controls['sucursalciudad'].getError('required')&& formulario.controls['sucursalciudad'].touched){
+    <div class="e">campo requerido</div>}
+    <br>
+
+    <label for="direcciondelsupermercadodondeestaelproducto">dirección del supermercado donde esta el producto:</label>
+    <input type="text" id="direcciondelsupermercadodondeestaelproducto" formControlName="direcciondelsupermercadodondeestaelproducto">
+     @if (formulario.controls['direcciondelsupermercadodondeestaelproducto'].getError('required')&& formulario.controls['direcciondelsupermercadodondeestaelproducto'].touched){
+    <div class="e">campo requerido</div>
+    }
+    <br>
+    <label>sucursal provincia:</label>
+    <select name="provincia" id="provincia" formControlName="provincia">
+        <option value="" placeholder="elija una provincia" color="antiquewhite">elija una provincia</option>
+            <option value="Antartida Argenina">Antartida Argentina</option>
+            <option value="Buenos Aires">Buenos Aires</option>
+            <option value="Catamaca">Catamaca</option>
+            <option value="Chaco">Chaco</option>
+            <option value="Chubut">Chubut</option>
+            <option value="Ciudad Autonoma de Buenos Aires">Ciudad Autonoma de Buenos Aires</option>
+            <option value="Cordoba">Cordoba</option>
+            <option value="Corrientes">Corrientes</option>
+            <option value="Entre Rios">Entre Rios</option>
+            <option value="Formosa">Formosa</option>
+            <option value="islas Georgias del Sur">Islas Georgias del Sur</option>
+            <option value="islas Malvinas">Islas Malvinas</option>
+            <option value="Isla Martin Garcia">Isla Martin Garcia</option>
+            <option value="Islas Sandwich del Sur">Islas Sandwich del Sur</option>
+            <option value="Jujuy">Jujuy</option>
+            <option value="La Pampa">La Pampa</option>
+            <option value="La Rioja">La Rioja</option>
+            <option value="Mendoza">Mendoza</option>
+            <option value="Misiones">Misiones</option>
+            <option value="Neuquen">Neuquen</option>
+            <option value="Rio Negro">Rio Negro</option>
+            <option value="Salta">Salta</option>
+            <option value="San Juan">San Juan</option>
+            <option value="San Luis">San Luis</option>
+            <option value="Santa Cruz">Santa Cruz</option>
+            <option value="Santa Fé">Santa Fé</option>
+            <option value="Santiago del Estero">Santiago del Estero</option>
+            <option value="Tierra del Fuego">Tierra del Fuego</option>
+            <option value="Tucuman">Tucuman</option>
+           </select>
+    @if (formulario.controls['provincia'].getError('required') && formulario.controls['provincia'].touched &&  formulario.controls['provincia'].getError('maxlength')){
+    <div class="e">elija una provincia</div>}
+    <br>
+    <label for="idsucursal">id sucursal:</label>
+    <input type="text" id="idsucursal" formControlName="idsucursal">
+     @if (formulario.controls['idsucursal'].getError('required')&& formulario.controls['idsucursal'].touched){
+    <div class="e">campo requerido</div>
+    }
+    <br>  
+    <label for="siesmayorista">¿Es mayorista?</label>
+    <input type="checkbox" id="siesmayorista" formControlName="siesmayorista" >
+    <br>
+    
+<div>
+    <label for="unidadesporpackmayorista">unidades por pack mayorista:</label>
+    <input type="number" id="unidadesporpackmayorista" formControlName="unidadesporpackmayorista">
+   <p>paa compar al por mayor debe comprar al menos 3</p>
+</div>
+    <label for="sihaydescuento">¿Hay descuento?</label>
+    <input type="checkbox" id="sihaydescuento" formControlName="sihaydescuento">
+    <br><div >
+        <label for="descuento">Descuento ($):</label>
+        <input type="number" id="descuento" formControlName="descuento">
+      @if (formulario.controls['descuento'].getError('min')){
+        <div class="e">en este campo no puede ingresar numeros negativos</div>
+        }
+        <br>
+        <label for="porcetajededescuento">Porcentaje de descuento (%):</label>
+        <input type="number" id="porcetajededescuento" formControlName="porcetajededescuento">
+        @if (formulario.controls['porcetajededescuento'].getError('min') || formulario.controls['porcetajededescuento'].getError('max') ){
+         <div class="e">este campo debe ser mayor a cero y menor a 99</div>
+        }<br>
+        <label for="preciocondescuento">Precio con descuento ($):</label>
+        <input type="number" id="preciocondescuento" formControlName="preciocondescuento">
+         @if (formulario.controls['preciocondescuento'].getError('min')){
+        <div class="e">el precio con descuento no puede ser negativo evise el descueno y el pocentaje de descuento</div>
+        }<br>
+        <label for="vencimientodeldescuento">Vencimiento del descuento:</label>
+        <input type="date" id="vencimientodeldescuento" formControlName="vencimientodeldescuento">
+        <p color="gray">el vencimiento del descuento debe ser posterior a la fecha de hoy</p>
+        <br>
+    </div>
+    <label for="stock">Stock disponible:</label>
+    <input type="number" id="stock" formControlName="stock">
+    @if (formulario.controls['stock'].getError('required') && formulario.controls['stock'].touched && formulario.controls['stock'].getError('min')){
+    <div class="e">campo requerido</div>
+    }<br>
+    <label for="descripcion">Descripción:</label>
+    <textarea id="descripcion" formControlName="descripcion" placeholder="la descripcion es opcional"></textarea><p style="color:gray">la descipcion no es obligatoria</p>
+     @if (formulario.controls['descripcion'].getError('maxlength')){
+    <div class="e">maximo 5000 letras</div>
+}<button type="submit">Enviar Formulario</button>--<button type="reset">borrar</button>
+</form>
+
+
+    

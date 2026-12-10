@@ -1,0 +1,89 @@
+<app-nav2></app-nav2>
+<div>
+  <h2>Búsquedas</h2>
+  <form class="formulario" [formGroup]="formulario">
+    <label for="buscarproducto">Escriba el producto que quiere buscar:</label>
+    <input type="text" id="buscarproducto" formControlName="buscarproducto">
+    <button type="button" (click)="buscarproducto()">Buscar producto</button> -
+
+    <label for="buscarrubro">Escriba el rubro que quiere buscar:</label>
+    <input type="text" id="buscarrubro" formControlName="buscarrubro">
+    <button type="button" (click)="buscarrubro()">Buscar rubro</button> -
+
+    <label for="buscarusuario">Escriba el usuario que quiere buscar:</label>
+    <input type="text" id="buscarusuario" formControlName="buscarusuario">
+    <button type="button" (click)="buscarusuario()">Buscar usuario</button> -
+
+    <label for="buscarsupermercado">Escriba el supermercado que quiere buscar:</label>
+    <input type="text" id="buscarsupermercado" formControlName="buscarsupermercado">
+    <button type="button" (click)="buscarsupermercado()">Buscar supermercado</button> -
+
+    <button type="button" (click)="limpiarFiltros()">Limpiar filtros</button>
+  </form>
+
+  <div>
+    <h2>Resultados de la búsqueda</h2>
+    <div>
+      <button type="button" (click)="cambiarOrden('precio')" [class.activo]="orden() === 'precio'">
+        Ordenar por precio
+      </button> -
+      <button type="button" (click)="cambiarOrden('producto')" [class.activo]="orden() === 'producto'">
+        Ordenar por producto
+      </button> -
+      <button type="button" (click)="cambiarOrden('rubro')" [class.activo]="orden() === 'rubro'">
+        Ordenar por rubro
+      </button> -
+      <button type="button" (click)="cambiarOrden('supermercado')" [class.activo]="orden() === 'supermercado'">
+        Ordenar por supermercado
+      </button> -
+      <button type="button" (click)="cambiarOrden('usuario')" [class.activo]="orden() === 'usuario'">
+        Ordenar por usuario
+      </button>
+    </div>
+
+    <!-- Resultados de Productos -->
+    @if (productoabuscar() || rubroabuscar()) {
+      <h3>Productos encontrados</h3>
+      <ul>
+        @for (p of productosFiltrados(); track p.id) {
+          <li>
+            nombre: {{p.nombredelproducto}} - precio: ${{p.precio}} - rubro: {{p.rubro}} - supermercado: {{p.nombredelsupermercado}}
+            <button [routerLink]="['productos', p.id]">Ver más</button>
+          </li>
+        } @empty {
+          <li>No se encontraron productos.</li>
+        }
+      </ul>
+    }
+
+    <!-- Resultados de Supermercados -->
+    @if (supermercadoabuscar()) {
+      <h3>Supermercados encontrados</h3>
+      <ul>
+        @for (s of supermercadosFiltrados(); track s.id) {
+          <li>
+            supermercado: {{s.nombredelsupermercado}} - provincia: {{s.provincia}} - dirección: {{s.direcciondelsupermercadodondeestaelproducto}}
+            <button [routerLink]="['supermercados', s.id]">Ver más</button>
+          </li>
+        } @empty {
+          <li>No se encontraron supermercados.</li>
+        }
+      </ul>
+    }
+
+    <!-- Resultados de Usuarios -->
+    @if (usuarioabuscar()) {
+      <h3>Usuarios encontrados</h3>
+      <ul>
+        @for (l of usuariosFiltrados(); track l.id) {
+          <li>
+            id: {{l.id}} - usuario: {{l.usuario}} - nombres: {{l.nombres}}
+            <button [routerLink]="['usuarios', l.id]">Ver más</button>
+          </li>
+        } @empty {
+          <li>No se encontraron usuarios.</li>
+        }
+      </ul>
+    }
+  </div>
+</div>

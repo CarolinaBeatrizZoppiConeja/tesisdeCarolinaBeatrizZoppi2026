@@ -1,0 +1,37 @@
+<app-nav2></app-nav2>
+<div>@let p=this.productos();
+<h1>detalles del producto</h1>
+@if (p) {
+<h2>{{p.nombredelproducto}}</h2>
+<p>categoria:{{p.categoria}}</p>
+<p>marca:{{p.marca}}</p>
+<p>rubro:{{p.rubro}}</p>
+<p>unidades por pack:{{p.unidadesporpack}}</p>
+<p size="8px">id:{{p.id}} </p>-<p>id de la cadena de supermercado  :{{p.iddelacadenadesupermercado}}</p>
+<p>precio sin descuento:{{p.precio}}</p>
+<h3>descuento</h3>
+<p>hay descuento:</p>{{p.sihaydescuento}}
+<p>descuento:{{p.descuento}}</p>
+<p>porcentaje de descuento:{{p.porcetajededescuento}}</p>
+<p>precio con descuento:{{p.preciocondescuento}}</p>
+<p color="green">vencimiento del descuento:{{p.vencimientodeldescuento}}</p>
+<p>stock:{{p.stock}}</p>
+<p>supermercado:{{p.nombredelsupermercado}}--id supermercado:{{p.supermercadoid}}</p>
+<p>sucusal:{{p.sucursalciudad}}-id sucursal en la ciudad:{{p.idsucursal}}</p>
+<p color="purple">link: {{link}} -- </p><p color="grey" size="8px">(copia el link)</p>
+<p>provincia:{{p.provincia}}</p>
+<p>si es mayorista:{{p.siesmayorista}}</p>
+<p>unidades por pack mayorista:{{p.unidadesporpackmayorista}}</p>
+<p>direccion del supermercado donde está el producto:{{p.direcciondelsupermercadodondeestaelproducto}}</p>
+<h3>descripcion</h3>
+<p>{{p.descripcion}}</p>
+}
+<button (click)="modificar()">editar</button>-<button (click)="borrar()">borrar</button>
+@if (sieseditado()) {
+<app-formulario [editando]="true" [productos]="p"></app-formulario>}
+</div>
+
+
+
+    
+    

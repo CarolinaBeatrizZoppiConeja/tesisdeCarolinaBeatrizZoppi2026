@@ -1,0 +1,48 @@
+<app-nav2></app-nav2>
+<div>
+  <h1>Nuestros usuarios</h1>
+
+  <!-- Barra de búsqueda y ordenamiento -->
+  <div>
+    <input 
+      type="text" 
+      placeholder="Buscar por usuario..." 
+      [value]="textoInput()" 
+      (input)="textoInput.set($any($event.target).value)"
+      (keyup.enter)="buscar()"
+    />
+    <button type="button" (click)="buscar()">Buscar</button>
+
+    <!-- Botón Ordenar dinámico -->
+    <button type="button" (click)="cambiarOrden()">
+      Ordenar: {{ ordenAscendente() ? 'A - Z' : 'Z - A' }}
+    </button>
+
+    @if (usuarioabuscar()) {
+      <button type="button" (click)="limpiar()">Limpiar</button>
+    }
+  </div>
+
+  @if (usuarioabuscar()) {
+    <h3>Usuarios encontrados</h3>
+    <ul>
+      @for (l of usuariosFiltrados(); track l.id) {
+        <li>
+          id: {{l.id}} - usuario: {{l.usuario}} - nombres: {{l.nombres}} - apellidos: {{l.apellidos}}
+          <button [routerLink]="['usuarios', l.id]">Ver más</button>
+        </li>
+      } @empty {
+        <li>No se encontraron usuarios.</li>
+      }
+    </ul>
+  } @else {
+    <ul>
+      @for (l of usuariosFiltrados(); track l.id) {
+        <li>
+          id: {{l.id}} - usuario: {{l.usuario}} - nombre: {{l.nombres}} - apellidos: {{l.apellidos}}
+          <button [routerLink]="[l.id]">Ver más</button>
+        </li>
+      }
+    </ul>
+  }
+</div>

@@ -1,0 +1,15 @@
+
+<header>
+  <nav>
+    <a routerLink="entrar">entrar</a> -
+    <a routerLink="formulariologueo">formulariologueo</a> -
+    <a routerLink="tablero">tablero</a> -
+
+    @if (auth.usuarioActual(); as u) {
+      <span>Hola, bienvenido {{ u.usuario }} ( {{ u.nombres }} {{u.apellidos}})</span> -
+      <button (click)="onloginlogout()">logout</button>
+    } @else {
+      <button (click)="onloginlogout()">login</button>
+    }
+  </nav>
+</header>

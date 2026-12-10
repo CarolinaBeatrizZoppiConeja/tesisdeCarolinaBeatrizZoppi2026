@@ -1,0 +1,23 @@
+<app-nav2></app-nav2>
+
+<div>
+@let logu=this.logueo();
+@if (logu) {
+<h2>{{logu.usuario}}</h2>
+<h3>nombres:{{logu.nombres}}</h3>
+<p>id:{{logu.id}}</p>
+<p>apellidos:{{logu.apellidos}}</p>
+<p>DNI:{{logu.DNI}}</p>
+<p>edad:{{logu.edad}}</p>
+<p>teléfono celular:{{logu.telefonocelular}}</p>
+<p>segundo teléfono celular opcional:{{logu.segundocelularopcional}}</p>
+<p>correo electrónico:{{logu.correoelectronico}}</p>
+<p>segundo correo electrónico opcional:{{logu.segundocorreoelectronicoopcional}}</p>
+
+<button (click)="modificar()">editar</button>
+@if(auth.usuarioActual()?.esadministrador){<p>contraseña{{logu.contrasenia}}</p>
+<button (click)="borrar()">borrar</button>}}
+@if (sieseditado()) {
+<app-formulariologueo [editando]="true" [loguear]="logu"></app-formulariologueo>
+}
+</div>

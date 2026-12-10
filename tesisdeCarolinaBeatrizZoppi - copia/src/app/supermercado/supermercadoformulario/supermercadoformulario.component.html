@@ -1,0 +1,90 @@
+
+<app-nav2></app-nav2>
+<form [formGroup]="formulario" (ngSubmit)="enviarformulario()">
+    @if (!editando()) {
+    <h1>Agregar Productos</h1>
+} @else {
+    <h1>Editando Productos</h1>
+}
+   <label for="iddelapropiacadenadesupermercado">id producto de la propia cadena de supermercado:</label>
+    <input type="text" id="iddelapropiacadenadesupermercado" formControlName="iddelapropiacadenadesupermercado">
+    @if (formulario.controls['iddelapropiacadenadesupermercado'].getError('required') && formulario.controls['iddelapropiacadenadesupermercado'].touched){
+    <div class="e">campo requerido</div>}
+    <br>
+    <label for="supermercadoid">id supermercado:</label>
+    <input type="text" id="supermercadoid" formControlName="supermercadoid">
+   @if (formulario.controls['supermercadoid'].getError('required')&& formulario.controls['supermercadoid'].touched){
+    <div class="e">campo requerido</div>
+    }
+    <br><label for="nombredelsupermercado">nombre del supermercado:</label>
+    <input type="text" id="nombredelsupermercado" formControlName="nombredelsupermercado">
+    @if (formulario.controls['nombredelsupermercado'].getError('required')&& formulario.controls['nombredelsupermercado'].touched){
+    <div class="e">campo requerido</div>
+    }
+    <br>
+    <label for="sucursalciudad">sucursal ciudad:</label>
+    <input type="text" id="sucursalciudad" formControlName="sucursalciudad">
+    @if (formulario.controls['sucursalciudad'].getError('required')&& formulario.controls['sucursalciudad'].touched){
+    <div class="e">campo requerido</div>}
+    <br>
+
+    <label for="direcciondelsupermercadodondeestaelproducto">dirección del supermercado donde esta el producto:</label>
+    <input type="text" id="direcciondelsupermercadodondeestaelproducto" formControlName="direcciondelsupermercadodondeestaelproducto">
+     @if (formulario.controls['direcciondelsupermercadodondeestaelproducto'].getError('required')&& formulario.controls['direcciondelsupermercadodondeestaelproducto'].touched){
+    <div class="e">campo requerido</div>
+    }
+    <br>
+    <label>sucursal provincia:</label>
+    <select name="provincia" id="provincia" formControlName="provincia">
+        <option value="" placeholder="elija una provincia" color="antiquewhite">elija una provincia</option>
+            <option value="Antartida Argenina">Antartida Argentina</option>
+            <option value="Buenos Aires">Buenos Aires</option>
+            <option value="Catamaca">Catamaca</option>
+            <option value="Chaco">Chaco</option>
+            <option value="Chubut">Chubut</option>
+            <option value="Ciudad Autonoma de Buenos Aires">Ciudad Autonoma de Buenos Aires</option>
+            <option value="Cordoba">Cordoba</option>
+            <option value="Corrientes">Corrientes</option>
+            <option value="Entre Rios">Entre Rios</option>
+            <option value="Formosa">Formosa</option>
+            <option value="islas Georgias del Sur">Islas Georgias del Sur</option>
+            <option value="islas Malvinas">Islas Malvinas</option>
+            <option value="Isla Martin Garcia">Isla Martin Garcia</option>
+            <option value="Islas Sandwich del Sur">Islas Sandwich del Sur</option>
+            <option value="Jujuy">Jujuy</option>
+            <option value="La Pampa">La Pampa</option>
+            <option value="La Rioja">La Rioja</option>
+            <option value="Mendoza">Mendoza</option>
+            <option value="Misiones">Misiones</option>
+            <option value="Neuquen">Neuquen</option>
+            <option value="Rio Negro">Rio Negro</option>
+            <option value="Salta">Salta</option>
+            <option value="San Juan">San Juan</option>
+            <option value="San Luis">San Luis</option>
+            <option value="Santa Cruz">Santa Cruz</option>
+            <option value="Santa Fé">Santa Fé</option>
+            <option value="Santiago del Estero">Santiago del Estero</option>
+            <option value="Tierra del Fuego">Tierra del Fuego</option>
+            <option value="Tucuman">Tucuman</option>
+           </select>
+    @if (formulario.controls['provincia'].getError('required') && formulario.controls['provincia'].touched &&  formulario.controls['provincia'].getError('maxlength')){
+    <div class="e">elija una provincia</div>}
+    <br>
+    <label for="idsucursal">id sucursal:</label>
+    <input type="text" id="idsucursal" formControlName="idsucursal">
+     @if (formulario.controls['idsucursal'].getError('required')&& formulario.controls['idsucursal'].touched){
+    <div class="e">campo requerido</div>
+    }
+    <br>  
+    <label for="siesmayorista">¿Es mayorista?</label>
+    <input type="checkbox" id="siesmayorista" formControlName="siesmayorista" >
+    <br>
+    <label for="descripcion">Descripción:</label>
+    <textarea id="descripcion" formControlName="descripcion" placeholder="la descripcion es opcional"></textarea><p style="color:gray">la descipcion no es obligatoria</p>
+     @if (formulario.controls['descripcion'].getError('maxlength')){
+    <div class="e">maximo 5000 letras</div>
+}<button type="submit">Enviar Formulario</button>--<button type="reset">borrar</button>
+</form>
+
+
+    

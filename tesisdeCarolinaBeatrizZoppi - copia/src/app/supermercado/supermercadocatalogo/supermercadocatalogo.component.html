@@ -1,0 +1,47 @@
+<app-nav2></app-nav2>
+<div>
+  <h1>Lista de supermercados</h1>
+
+  <!-- Caja de texto y botones -->
+  <div>
+    <input 
+      type="text" 
+      placeholder="Buscar supermercado..." 
+      [value]="textoInput()" 
+      (input)="textoInput.set($any($event.target).value)"
+      (keyup.enter)="buscar()"
+    />
+    <button type="button" (click)="buscar()">Buscar</button>
+
+    <button type="button" (click)="cambiarOrden()">
+      Ordenar: {{ ordenAscendente() ? 'A - Z' : 'Z - A' }}
+    </button>
+
+    @if (supermercadoABuscar() || !ordenAscendente()) {
+      <button type="button" (click)="limpiar()">Limpiar filtros</button>
+    }
+  </div>
+
+  @if (supermercadoABuscar()) {
+    <h3>Supermercados encontrados</h3>
+    <ul>
+      @for (s of supermercadosFiltrados(); track s.id) {
+        <li>
+          supermercado: {{s.nombredelsupermercado}} - dirección: {{s.direcciondelsupermercadodondeestaelproducto}} - provincia: {{s.provincia}} -
+          <button [routerLink]="[s.id]">Ver más</button>
+        </li>
+      } @empty {
+        <li>No se encontraron supermercados.</li>
+      }
+    </ul>
+  } @else {
+    <ul>
+      @for (s of supermercadosFiltrados(); track s.id) {
+        <li>
+          supermercado: {{s.nombredelsupermercado}} - dirección: {{s.direcciondelsupermercadodondeestaelproducto}} - provincia: {{s.provincia}} -
+          <button [routerLink]="[s.id]">Ver más</button>
+        </li>
+      }
+    </ul>
+  }
+</div>

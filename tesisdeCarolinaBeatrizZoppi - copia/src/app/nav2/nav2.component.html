@@ -1,0 +1,9 @@
+<nav>
+  <h2>tablero</h2>
+  <a routerLink="catalogo">catalogo</a> -
+  <a routerLink="formulario">formulario</a>-
+  <a routerLink="buscar">buscar</a> -
+  <a routerLink="supermercadocatalogo">supermercadocatalogo</a> -
+  <a routerLink="supermercadoformulario">supermercadoformulario</a>-
+ @if(auth.usuarioActual()?.esadministrador){<a routerLink="logueocatalogo">logueocatálogo</a>}
+</nav>
